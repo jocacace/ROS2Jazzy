@@ -1,0 +1,35 @@
+version: "2.2"
+
+services:
+  eut_bt_ros2:
+    container_name: "ros2docker"
+    network_mode: host 
+    #runtime: nvidia
+    user: root
+    image: ros2docker:jazzy
+    privileged: false
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ~/.ssh:/home/ubuntu/.ssh:ro
+      - ~/.xauth_docker/share/:/tmp/xauth/
+      - /dev/shm:/dev/shm
+      - ../src:/home/user/ros2_ws/src
+      #- ./.vscode:/home/ubuntu/eut_bt_ros2_ws/.vscode
+      #- ../local-controller/ros2_ws/src:/home/user/ros2_ws/src/
+      #- ../btcpp_ros2_interfaces:/home/ubuntu/eut_bt_ros2_ws/src/btcpp_ros2_interfaces
+      #- ../bt_examples:/home/ubuntu/eut_bt_ros2_ws/src/bt_examples      
+    tty: true
+    stdin_open: true
+    environment:
+     # - NVIDIA_VISIBLE_DEVICES=all 
+      - DISPLAY=$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/xauth/.docker.xauth   
+      - UID=${UID}
+      - GID=${GID}
+      - UNAME=${NAME}
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/snd:/dev/snd
+    working_dir: /home/user/ros2_ws
+    
